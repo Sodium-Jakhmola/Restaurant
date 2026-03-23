@@ -6,8 +6,13 @@ import json
 import os
 import time
 from datetime import datetime
+from flask import send_from_directory
 
-app = Flask(__name__, static_folder='..')
+app = Flask(
+    __name__,
+    template_folder="../HTML",
+    static_folder="../CSS"
+)
 CORS(app)
 
 # Absolute path to the photos folder (sibling of raja-bhojnalaya)
@@ -128,7 +133,7 @@ def serve_photos(path):
 # Serve Static Files
 @app.route('/')
 def serve_index():
-    return send_from_directory(os.path.join(app.static_folder, 'HTML'), 'index.html')
+    return send_from_directory('../HTML', 'index.html')
 
 @app.route('/<path:path>')
 def serve_static(path):
