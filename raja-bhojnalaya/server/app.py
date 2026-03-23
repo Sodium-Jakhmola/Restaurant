@@ -1,3 +1,4 @@
+import os
 from __future__ import annotations
 from typing import Any
 from flask import Flask, request, jsonify, send_from_directory  # type: ignore[import]
@@ -152,7 +153,10 @@ def serve_static(path):
     
     return "File not found", 404
 
-if __name__ == '__main__':
-    print(f"Principe Restaurant Flask server running on http://localhost:5000")
+import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    print(f"Running on port {port}")
     init_db()
-    app.run(port=5000, debug=True)
+    app.run(host="0.0.0.0", port=port)
