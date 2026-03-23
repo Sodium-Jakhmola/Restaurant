@@ -12,7 +12,7 @@ from flask import send_from_directory
 app = Flask(
     __name__,
     template_folder="../HTML",
-    static_folder="../CSS"
+    static_folder=".."
 )
 CORS(app)
 
