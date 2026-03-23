@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/order-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav scrolled" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html#menu" class="nav-link">Menu</a></li>
+      <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="index.html#private" class="nav-link">Private Dining</a></li>
+      <li class="nav-item"><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="nav-icon-btn" title="Cart" id="nav-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cart-count">0</span>
+      </a>
+      <a href="index.html#contact" class="btn btn-gold nav-reserve-btn">Reserve a Table</a>
+      <button class="nav-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#private">Private Dining</a>
+    <a href="cart.html">Cart</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <a href="cart.html" class="btn btn-gold" style="width:100%;justify-content:center;">View Cart</a>
+  </div>
+</div>
+
+<div class="order-page-wrap">
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Authentic Indian Vegetarian</p>
+      <h1>Our Menu</h1>
+      <p>Fresh ingredients, timeless recipes — order your favourites</p>
+    </div>
+  </div>
+
+  <!-- Category Bar -->
+  <div class="category-bar">
+    <div class="category-bar-inner">
+      <button class="cat-tab active" data-cat="all">All</button>
+      <button class="cat-tab" data-cat="Breakfast">Breakfast</button>
+      <button class="cat-tab" data-cat="Cold Beverages">Cold Beverages</button>
+      <button class="cat-tab" data-cat="Starters">Starters</button>
+      <button class="cat-tab" data-cat="Main Course">Main Course</button>
+      <button class="cat-tab" data-cat="South Indian">South Indian</button>
+      <button class="cat-tab" data-cat="Chinese">Chinese Temptation</button>
+      <button class="cat-tab" data-cat="Mini Meals">Mini Meals &amp; Rolls</button>
+      <button class="cat-tab" data-cat="Desserts">Desserts</button>
+      <button class="cat-tab" data-cat="Combos">Combos &amp; Platters</button>
+      <button class="cat-tab" data-cat="Thalis">Thalis</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="order-toolbar">
+    <div class="container">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Search dishes...">
+      </div>
+      <div class="cart-summary-bar">
+        <span id="cart-info-bar">0 items in cart</span>
+        <a href="cart.html" class="btn btn-gold" style="padding:9px 20px;font-size:0.7rem;">
+          <i class="fas fa-shopping-bag"></i> View Cart
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Sections -->
+  <div class="order-content">
+    <div class="container" id="menu-container">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- Quantity Modal -->
+<div class="qty-modal-overlay" id="qty-modal">
+  <div class="qty-modal">
+    <div class="qty-modal-header">
+      <h3 id="modal-dish-name">Select Quantity</h3>
+      <button class="qty-modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="qty-modal-body">
+      <p id="modal-dish-desc" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;"></p>
+      <div class="qty-controls">
+        <button class="qty-btn" id="qty-minus"><i class="fas fa-minus"></i></button>
+        <span class="qty-val" id="qty-val">1</span>
+        <button class="qty-btn" id="qty-plus"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="qty-total">
+        <span>Total Amount</span>
+        <strong id="qty-total-price">₹0</strong>
+      </div>
+    </div>
+    <div class="qty-modal-footer">
+      <button class="btn btn-gold" id="confirm-add" style="width:100%;justify-content:center;">
+        <i class="fas fa-shopping-bag"></i> Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Cart -->
+<a href="cart.html" class="floating-cart-btn" id="floating-cart">
+  <i class="fas fa-shopping-bag"></i>
+  <span class="float-badge" id="float-badge">0</span>
+</a>
+
+<!-- Toast -->
+<div class="toast-notification" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script src="../SCRIPTS/script.js"></script>
+<script src="../SCRIPTS/order-script.js"></script>
+<script>
+  /* Nav mobile */
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobile-close').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  /* Cart count */
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('rvb_cart')) || [];
+    const total = cart.reduce((s, i) => s + (parseFloat(i.quantity) || 0), 0);
+    const badge = document.getElementById('cart-count');
+    const fbadge = document.getElementById('float-badge');
+    const infoBar = document.getElementById('cart-info-bar');
+    if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+    if (fbadge) { fbadge.textContent = total; fbadge.style.display = total > 0 ? 'flex' : 'none'; }
+    if (infoBar) infoBar.textContent = total + ' item' + (total !== 1 ? 's' : '') + ' in cart';
+  }
+  updateCartCount();
+  window.addEventListener('cartUpdated', updateCartCount);
+
+  /* Scroll animations */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  /* Toast helper */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>

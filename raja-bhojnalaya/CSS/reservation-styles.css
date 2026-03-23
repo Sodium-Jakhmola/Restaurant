@@ -1,0 +1,250 @@
+/* RESERVATION CSS — Luxury Indian Fine Dining */
+
+.reservation-page-wrap {
+  background: var(--cream);
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* Page hero overrides for reservation */
+.reservation-page-wrap .page-hero {
+  padding: 80px 20px 60px;
+}
+.reservation-page-wrap .page-hero .eyebrow { margin-bottom: 12px; }
+.reservation-page-wrap .page-hero h1 { font-size: 3.5rem; margin: 10px 0; }
+.reservation-page-wrap .page-hero p { color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+.res-container {
+  max-width: 960px;
+  margin: -30px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.res-card {
+  background: var(--white);
+  padding: 50px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 40px;
+}
+
+.form-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--charcoal);
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ivory-dark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Reservation form controls */
+.reservation-page-wrap .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.reservation-page-wrap .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reservation-page-wrap .form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.form-control {
+  padding: 15px 18px;
+  border: 1px solid var(--ivory-dark);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: var(--charcoal);
+  transition: all var(--transition);
+  background: var(--cream);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(196,146,42,0.1);
+}
+
+/* Table selection */
+.table-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.table-btn {
+  position: relative;
+  border: 1.5px solid var(--ivory-dark);
+  background: var(--cream);
+  padding: 24px 10px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-body);
+  overflow: hidden;
+}
+
+.table-btn i {
+  font-size: 1.8rem;
+  color: var(--gold);
+  opacity: 0.4;
+  transition: all var(--transition);
+}
+
+.table-btn span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.table-btn small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.table-btn:hover:not(.disabled) {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.table-btn:hover:not(.disabled) i {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+.table-btn.selected {
+  border-color: var(--gold);
+  background: rgba(196,146,42,0.06);
+}
+
+.table-btn.selected i { opacity: 1; color: var(--gold); }
+
+.table-btn.selected::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  top: 8px; right: 8px;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.table-btn.disabled {
+  background: var(--ivory);
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.table-btn.booked::after {
+  content: 'Booked';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  background: var(--maroon);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.table-btn.booked > * { opacity: 0.3; }
+
+.direct-contact {
+  background: var(--ivory);
+  padding: 35px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px dashed rgba(196,146,42,0.5);
+  margin-top: 50px;
+}
+
+.validation-error {
+  color: var(--maroon);
+  font-size: 0.75rem;
+  margin-top: -2px;
+  display: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Success Modal */
+.res-modal-overlay {
+  position: fixed; inset: 0; background: rgba(28,25,23,0.8);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  backdrop-filter: blur(8px);
+}
+
+.res-modal-overlay.show { opacity: 1; visibility: visible; }
+
+.res-modal {
+  background: var(--cream);
+  padding: 50px 40px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--gold);
+}
+
+.res-modal-overlay.show .res-modal { transform: translateY(0) scale(1); }
+.res-modal i.fa-check-circle { font-size: 4rem; color: var(--gold); margin-bottom: 24px; }
+.res-modal h3 { font-size: 2.2rem; margin-bottom: 12px; font-family: 'Cormorant Garamond', serif; }
+.res-modal p { color: var(--text-body); margin-bottom: 30px; line-height: 1.6; }
+
+.res-modal .conf-details {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 30px;
+  border: 1px solid var(--ivory-dark);
+  text-align: left;
+}
+
+.conf-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+.conf-row:last-child { margin-bottom: 0; }
+.conf-label { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+.conf-val { color: var(--charcoal); font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .res-card { padding: 30px 20px; }
+  .reservation-page-wrap .form-row { grid-template-columns: 1fr; gap: 20px; }
+  .reservation-page-wrap .page-hero h1 { font-size: 2.5rem; }
+}

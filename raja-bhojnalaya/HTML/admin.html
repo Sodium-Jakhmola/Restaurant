@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/success-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="login-section" class="admin-login-wrap" style="display: none;">
+  <!-- Left Visual Panel -->
+  <div class="admin-login-left">
+    <div class="logo-emblem">❀</div>
+    <h2>PRINCIPE Restaurant</h2>
+    <div class="gold-rule"></div>
+    <p>Royal Indian Fine Dining<br>Administration Portal</p>
+    <div style="margin-top:40px;color:rgba(255,255,255,0.2);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;position:relative;z-index:1;">
+      Manage orders &nbsp;•&nbsp; Analytics &nbsp;•&nbsp; Kitchen
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="admin-login-right">
+    <div class="admin-form-wrap">
+      <p class="eyebrow" style="margin-bottom:8px;">Staff Access</p>
+      <h1>Admin Login</h1>
+      <p class="subtitle">Enter your credentials to access the dashboard</p>
+
+      <div class="login-error-msg" id="login-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Invalid username or password. Please try again.</span>
+      </div>
+
+      <form id="admin-login-form" class="admin-form">
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" name="username" placeholder="Enter username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:15px;margin-top:8px;">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div class="demo-creds">
+        <strong>Demo Credentials</strong>
+        Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>admin123</strong>
+      </div>
+
+      <div style="margin-top:28px;text-align:center;">
+        <a href="index.html" style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.05em;transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
+          <i class="fas fa-arrow-left"></i> Back to Website
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div id="dashboard-section" class="admin-wrap" style="display: none;">
+  <!-- Top Bar -->
+  <div class="admin-topbar">
+    <div class="admin-logo-area">
+      <div class="logo-emblem" style="width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;">❀</div>
+      <div class="logo-text" style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;">
+        PRINCIPE
+        <span style="display:block;font-size:0.55rem;font-family:'Inter',sans-serif;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">Admin Dashboard</span>
+      </div>
+      <div class="admin-badge"><i class="fas fa-shield-alt"></i> Staff</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="btn btn-outline-white" style="font-size:0.68rem;padding:7px 16px;">
+        <i class="fas fa-home"></i> Back to Site
+      </a>
+      <button class="btn btn-gold" id="logout-btn" style="font-size:0.68rem;padding:7px 16px;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Stats Row -->
+    <div class="admin-stats-row">
+      <div class="admin-stat-card gold">
+        <div class="admin-stat-icon"><i class="fas fa-shopping-bag"></i></div>
+        <div>
+            <div class="val" id="total-orders">0</div>
+            <div class="lbl">Total Orders</div>
+        </div>
+      </div>
+      <div class="admin-stat-card amber">
+        <div class="admin-stat-icon"><i class="fas fa-clock"></i></div>
+        <div>
+            <div class="val" id="pending-orders">0</div>
+            <div class="lbl">Pending</div>
+        </div>
+      </div>
+      <div class="admin-stat-card green">
+        <div class="admin-stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div>
+            <div class="val" id="completed-orders">0</div>
+            <div class="lbl">Completed</div>
+        </div>
+      </div>
+      <div class="admin-stat-card maroon">
+        <div class="admin-stat-icon"><i class="fas fa-rupee-sign"></i></div>
+        <div>
+            <div class="val" id="today-revenue">₹0</div>
+            <div class="lbl">Today's Revenue</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h2>All Orders</h2>
+        <button class="action-btn-sm" id="refresh-btn" style="padding:7px 16px;">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Mobile</th>
+              <th>Table</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div id="empty-orders" style="text-align:center;padding:60px;color:var(--text-muted);font-size:0.85rem;">
+          <i class="fas fa-inbox" style="font-size:2rem;margin-bottom:12px;display:block;opacity:0.3;"></i>
+          No orders yet
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../SCRIPTS/admin-script.js"></script>
+</body>
+</html>

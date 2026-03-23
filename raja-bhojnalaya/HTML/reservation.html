@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/reservation-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav scrolled" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html#menu" class="nav-link">Menu</a></li>
+      <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="index.html#private" class="nav-link">Private Dining</a></li>
+      <li class="nav-item"><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="nav-icon-btn" title="Cart" id="nav-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cart-count">0</span>
+      </a>
+      <a href="reservation.html" class="btn btn-gold nav-reserve-btn">Reserve a Table</a>
+      <button class="nav-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#private">Private Dining</a>
+    <a href="cart.html">Cart</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <a href="reservation.html" class="btn btn-gold" style="width:100%;justify-content:center;">Reserve a Table</a>
+  </div>
+</div>
+
+<div class="reservation-page-wrap">
+  <div class="page-hero fade-up">
+    <p class="eyebrow fade-up"><i class="fas fa-crown"></i> Your Table Awaits</p>
+    <h1 class="fade-up fade-up-delay-1">Reserve a Table</h1>
+    <p class="fade-up fade-up-delay-2">Join us for an unforgettable royal dining experience. Select your date, time, and table preferences below to confirm your booking.</p>
+  </div>
+
+  <div class="res-container fade-up fade-up-delay-2">
+    <div class="res-card">
+      <form id="reservation-form" onsubmit="return submitReservation(event)">
+        
+        <!-- STEP 1: Date & Time -->
+        <h2 class="form-section-title"><i class="fas fa-calendar-check" style="color:var(--gold);"></i> 1. Date & Time</h2>
+        <div class="form-row" style="margin-bottom:40px;">
+          <div class="form-group">
+            <label for="res-date">Select Date *</label>
+            <input type="date" id="res-date" class="form-control" required>
+            <div class="validation-error" id="err-date">Please select a valid future date.</div>
+          </div>
+          <div class="form-group">
+            <label for="res-time">Select Time Slot *</label>
+            <select id="res-time" class="form-control" required>
+              <option value="" disabled selected>Select a time</option>
+              <optgroup label="Lunch Service">
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+              </optgroup>
+              <optgroup label="Dinner Service">
+                <option value="7:00 PM">7:00 PM</option>
+                <option value="8:00 PM">8:00 PM</option>
+                <option value="9:00 PM">9:00 PM</option>
+                <option value="10:00 PM">10:00 PM</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 2: Choose Table -->
+        <h2 class="form-section-title"><i class="fas fa-chair" style="color:var(--gold);"></i> 2. Select Your Table</h2>
+        <p style="font-size:0.95rem;color:var(--text-body);margin-bottom:20px;line-height:1.6;">Please choose an available table for your selected date and time. Availability updates dynamically as you select your slot.</p>
+        
+        <input type="hidden" id="selected-table" name="selected-table" value="">
+
+        <div style="margin-bottom: 30px;">
+          <p class="eyebrow" style="margin-bottom:12px;font-size:0.75rem;">Standard Tables <span style="text-transform:none;opacity:0.7;letter-spacing:normal;">(Up to 4 Guests)</span></p>
+          <div class="table-layout" id="tables-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div style="margin-bottom: 40px;">
+          <p class="eyebrow" style="margin-bottom:12px;font-size:0.75rem;">Large Tables <span style="text-transform:none;opacity:0.7;letter-spacing:normal;">(6-7 Guests)</span></p>
+          <div class="table-layout" id="tables-6">
+            <!-- Populated via JS -->
+          </div>
+          <div class="validation-error" id="err-table" style="margin-top:16px;">Please select an available table before proceeding.</div>
+        </div>
+
+        <!-- STEP 3: Guest Details -->
+        <h2 class="form-section-title"><i class="fas fa-user-edit" style="color:var(--gold);"></i> 3. Guest Details</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-name">Full Name *</label>
+            <input type="text" id="res-name" class="form-control" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="res-phone">Phone Number *</label>
+            <input type="tel" id="res-phone" class="form-control" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+            <div class="validation-error" id="err-phone">Please enter a valid 10-digit phone number.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-guests">Number of Guests *</label>
+            <input type="number" id="res-guests" class="form-control" min="1" max="7" placeholder="e.g. 4" required>
+            <div class="validation-error" id="err-guests">Capacity mismatch! The selected table might not be large enough.</div>
+          </div>
+          <div class="form-group">
+            <label for="res-occasion">Special Occasion (Optional)</label>
+            <select id="res-occasion" class="form-control">
+              <option value="">None / Regular Dining</option>
+              <option value="Birthday">Birthday Celebration</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Business">Business Lunch/Dinner</option>
+              <option value="Date">Romantic Dinner</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:24px;margin-bottom:40px;">
+          <label for="res-notes">Additional Requests (Optional)</label>
+          <textarea id="res-notes" class="form-control" rows="3" placeholder="Dietary restrictions, high chair needed, wheelchair accessibility, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold" id="submit-btn" style="width:100%;justify-content:center;padding:18px;font-size:0.9rem;letter-spacing:0.15em;">
+          Confirm Reservation
+        </button>
+
+      </form>
+
+      <div class="direct-contact">
+        <i class="fas fa-phone-alt" style="font-size:2rem;color:var(--gold);margin-bottom:16px;"></i>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:12px;color:var(--charcoal);">Need Direct Assistance?</h3>
+        <p style="color:var(--text-body);font-size:1rem;margin-bottom:16px;line-height:1.6;">For group bookings of 8+ guests, private dining events, or immediate assistance, our host is ready to help.</p>
+        <a href="tel:+917042305970" style="font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:0.05em;display:inline-flex;align-items:center;gap:8px;"><i class="fas fa-phone" style="color:var(--gold);font-size:1rem;"></i> +91 7042305970, +91 7827135350</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;">
+          <div class="logo-emblem">❀</div>
+          <div class="logo-text" style="color:#fff;">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+        </div>
+        <p>Experience the soul of India through timeless vegetarian recipes, warm hospitality and unforgettable evenings at our royal dining table.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html#menu">Our Menu</a>
+        <a href="order.html">Order Online</a>
+        <a href="index.html#private">Private Dining</a>
+        <a href="index.html#experience">Experiences</a>
+        <a href="index.html#gallery">Gallery</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Plot 19, UB 01–04, Real Square, Sector 3, Vasundhara, Ghaziabad 201012</span></div>
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+917042305970" style="color:inherit;">+91 7042305970, +91 7827135350</a></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span>Open 24 hrs · Closes 1 AM</span></div>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PRINCIPE Restaurant. All rights reserved.</p>
+      <p class="footer-tagline">Made with <span style="color:var(--maroon-light);">♥</span> in India</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- SUCCESS MODAL -->
+<div class="res-modal-overlay" id="success-modal">
+  <div class="res-modal">
+    <i class="fas fa-check-circle"></i>
+    <h3>Booking Confirmed!</h3>
+    <p>Thank you, <span id="conf-name" style="font-weight:600;color:var(--charcoal);"></span>. Your reservation has been successfully placed.</p>
+    
+    <div class="conf-details">
+      <div class="conf-row">
+        <span class="conf-label">Date</span>
+        <span class="conf-val" id="conf-date"></span>
+      </div>
+      <div class="conf-row">
+        <span class="conf-label">Time</span>
+        <span class="conf-val" id="conf-time"></span>
+      </div>
+      <div class="conf-row">
+        <span class="conf-label">Table</span>
+        <span class="conf-val" id="conf-table"></span>
+      </div>
+      <div class="conf-row">
+        <span class="conf-label">Guests</span>
+        <span class="conf-val" id="conf-guests"></span>
+      </div>
+    </div>
+
+    <button class="btn btn-dark" onclick="window.location.href='index.html'" style="width:100%;justify-content:center;">Return to Home</button>
+  </div>
+</div>
+
+
+<script src="../SCRIPTS/script.js"></script>
+<script>
+  /* Setup Date Constraints */
+  const dateInput = document.getElementById('res-date');
+  const today = new Date();
+  
+  // Format today as YYYY-MM-DD for min attr
+  const dd = String(today.getDate()).padStart(2, '0');
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const yyyy = today.getFullYear();
+  dateInput.min = yyyy + '-' + mm + '-' + dd;
+  
+  // Tables logic - Enhanced with better availability tracking
+  const tables4 = [
+    { id: 'T-1', cap: 4, type: 'Standard' }, { id: 'T-2', cap: 4, type: 'Standard' }, 
+    { id: 'T-3', cap: 4, type: 'Standard' }, { id: 'T-4', cap: 4, type: 'Standard' }
+  ];
+  const tables6 = [
+    { id: 'T-5', cap: 7, type: 'Large' }, { id: 'T-6', cap: 7, type: 'Large' }, 
+    { id: 'T-7', cap: 7, type: 'Large' }, { id: 'T-8', cap: 7, type: 'Large' }
+  ];
+
+  const cont4 = document.getElementById('tables-4');
+  const cont6 = document.getElementById('tables-6');
+  const selectedTableInp = document.getElementById('selected-table');
+  const timeSelect = document.getElementById('res-time');
+
+  function renderTables() {
+    cont4.innerHTML = '';
+    cont6.innerHTML = '';
+    selectedTableInp.value = '';
+
+    const dt = dateInput.value;
+    const tm = timeSelect.value;
+    
+    // Default state if nothing selected
+    const showDisabled = !dt || !tm;
+
+    // Get "database" of bookings from localStorage
+    const bookings = JSON.parse(localStorage.getItem('principe_bookings') || '{}');
+    const slotKey = dt + '_' + tm;
+    const bookedForSlot = bookings[slotKey] || [];
+
+    function makeBtn(t) {
+      const isBooked = bookedForSlot.includes(t.id);
+      
+      const btn = document.createElement('div');
+      btn.className = 'table-btn';
+      
+      if (isBooked) {
+        btn.classList.add('disabled', 'booked');
+      } else if (showDisabled) {
+        btn.classList.add('disabled');
+      }
+      
+      btn.innerHTML = `
+        <i class="fas fa-utensils"></i>
+        <span>Table ${t.id.replace('T-','')}</span>
+        <small>Max ${t.cap} Pax</small>
+        ${t.type === 'Large' ? '<div style="position:absolute;top:4px;right:4px;background:var(--gold);color:white;font-size:0.6rem;padding:2px 6px;border-radius:3px;">Premium</div>' : ''}
+      `;
+
+      if(!showDisabled && !isBooked) {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.table-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedTableInp.value = t.id;
+          document.getElementById('err-table').style.display = 'none';
+          
+          // Auto-update max guest counter based on table capacity
+          const gstInput = document.getElementById('res-guests');
+          if(gstInput.value > t.cap) {
+            gstInput.value = t.cap;
+          }
+        });
+      }
+
+      return btn;
+    }
+
+    tables4.forEach(t => cont4.appendChild(makeBtn(t)));
+    tables6.forEach(t => cont6.appendChild(makeBtn(t)));
+  }
+
+  // Initial render
+  renderTables();
+
+  // Re-render when date or time changes
+  dateInput.addEventListener('change', renderTables);
+  timeSelect.addEventListener('change', renderTables);
+
+  // Form Validation & Submit
+  function submitReservation(e) {
+    e.preventDefault();
+    
+    let valid = true;
+    
+    // Check table selection
+    if(!selectedTableInp.value) {
+      document.getElementById('err-table').style.display = 'block';
+      let formCard = document.querySelector('.res-card');
+      formCard.scrollIntoView({ behavior: 'smooth' });
+      valid = false;
+    } else {
+      document.getElementById('err-table').style.display = 'none';
+    }
+
+    // Capacity validation
+    let guests = parseInt(document.getElementById('res-guests').value);
+    let selectedTblData = [...tables4, ...tables6].find(t => t.id === selectedTableInp.value);
+    if(selectedTblData && guests > selectedTblData.cap) {
+      document.getElementById('err-guests').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('err-guests').style.display = 'none';
+    }
+
+    if(!valid) return false;
+
+    // Save booking to mock state
+    const dt = dateInput.value;
+    const tm = timeSelect.value;
+    const slotKey = dt + '_' + tm;
+    const bookings = JSON.parse(localStorage.getItem('principe_bookings') || '{}');
+    if(!bookings[slotKey]) bookings[slotKey] = [];
+    bookings[slotKey].push(selectedTableInp.value);
+    localStorage.setItem('principe_bookings', JSON.stringify(bookings));
+
+    // Show Success Modal
+    // format date nicely
+    const dateObj = new Date(dt);
+    const dateStr = dateObj.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+    document.getElementById('conf-name').textContent = document.getElementById('res-name').value.split(' ')[0];
+    document.getElementById('conf-date').textContent = dateStr;
+    document.getElementById('conf-time').textContent = tm;
+    document.getElementById('conf-table').textContent = 'Table ' + selectedTableInp.value.replace('T-','');
+    document.getElementById('conf-guests').textContent = guests + ' Person(s)';
+
+    document.getElementById('success-modal').classList.add('show');
+
+    return false;
+  }
+
+  /* Nav Mobile */
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobile-close').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  /* Smooth reveal */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/checkout-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav scrolled" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="order.html" class="nav-link">Menu</a></li>
+      <li class="nav-item"><a href="cart.html" class="nav-link">Cart</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="nav-icon-btn" id="nav-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cart-count">0</span>
+      </a>
+      <button class="nav-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="order.html">Menu</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</div>
+
+<div class="checkout-page-wrap">
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Almost There</p>
+      <h1>Checkout</h1>
+      <p>Complete your order and dine like royalty</p>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="checkout-steps">
+    <div class="step done">
+      <div class="step-num"><i class="fas fa-check" style="font-size:0.6rem;"></i></div>
+      <div class="step-label">Cart</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step active">
+      <div class="step-num">2</div>
+      <div class="step-label">Details</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-label">Confirm</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="checkout-layout">
+
+      <!-- Form -->
+      <div class="checkout-form-panel">
+        <form id="checkout-form">
+
+          <div class="form-section">
+            <h3><i class="fas fa-map-marker-alt"></i> Dine-in & Delivery Details</h3>
+            <div style="background:var(--gold-pale);color:var(--charcoal);padding:10px 14px;border-radius:4px;font-size:0.85rem;margin-bottom:20px;border-left:3px solid var(--gold);">
+              <strong>Delivery Note:</strong> We currently only deliver within <strong>Vasundhara</strong>. If ordering delivery, please enter your full Vasundhara address below instead of a Table Number.
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Table Number / Delivery Address <span class="required">*</span></label>
+                <input type="text" id="table-number" name="tableNumber" placeholder="e.g. T-05 or Plot 12, Vasundhara..." required>
+              </div>
+              <div class="form-group">
+                <label>Your Name <span class="required">*</span></label>
+                <input type="text" id="customer-name" name="customerName" placeholder="Full name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number <span class="required">*</span></label>
+              <input type="tel" id="mobile-number" name="mobileNumber" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-grid">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="cash" checked>
+                <div class="payment-card-ui">
+                  <i class="fas fa-money-bill-wave"></i>
+                  <span>Cash</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="upi">
+                <div class="payment-card-ui">
+                  <i class="fas fa-mobile-alt"></i>
+                  <span>UPI</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="card">
+                <div class="payment-card-ui">
+                  <i class="fas fa-credit-card"></i>
+                  <span>Card</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><i class="fas fa-comment-alt"></i> Special Instructions</h3>
+            <div class="form-group">
+              <label>Dietary preferences or notes</label>
+              <textarea name="notes" id="order-notes" rows="3" placeholder="e.g. No onion, extra spicy, allergy info..."></textarea>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Summary Sidebar -->
+      <div class="checkout-summary-panel">
+        <div class="summary-header">
+          <h2>Your Order</h2>
+          <p>Review before confirming</p>
+        </div>
+        <div class="summary-items-list" id="co-items-list">
+          <!-- Populated by JS -->
+        </div>
+        <div class="summary-totals">
+          <div class="summary-line"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+          <div class="summary-line"><span>GST</span><span>Included</span></div>
+          <div class="summary-line grand-total"><span>Total</span><span id="co-total">₹0</span></div>
+        </div>
+        <div class="checkout-footer">
+          <button class="btn btn-gold" id="confirm-order-btn" onclick="document.getElementById('checkout-form').requestSubmit()">
+            <i class="fas fa-check-circle"></i> Confirm Order
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <p class="loading-text">Placing your royal order...</p>
+</div>
+
+<!-- Toast -->
+<div class="toast-notification" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script src="../SCRIPTS/script.js"></script>
+<script src="../SCRIPTS/checkout-script.js"></script>
+<script>
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobile-close').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('rvb_cart')) || [];
+    const total = cart.reduce((s, i) => s + (parseFloat(i.quantity) || 0), 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+  }
+  updateCartCount();
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>

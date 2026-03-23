@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/cart-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav scrolled" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="order.html" class="nav-link">Menu</a></li>
+      <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="nav-icon-btn" title="Cart" id="nav-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cart-count">0</span>
+      </a>
+      <a href="index.html#contact" class="btn btn-gold nav-reserve-btn">Reserve a Table</a>
+      <button class="nav-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="order.html">Menu</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div>
+
+<div class="cart-page-wrap">
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Review Your Selection</p>
+      <h1>Your Cart</h1>
+      <p>Fine dining, delivered with royal care.<br><strong style="color:var(--gold);font-weight:bold;font-size:0.9rem;">(Note: We only deliver in Vasundhara)</strong></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cart-layout">
+
+      <!-- Items Panel -->
+      <div class="cart-items-panel">
+        <div id="cart-items-list">
+          <!-- Populated by JS -->
+        </div>
+        <div class="cart-empty" id="cart-empty" style="display:none;">
+          <i class="fas fa-shopping-bag"></i>
+          <h3>Your cart is empty</h3>
+          <p>Add some delicious dishes to get started</p>
+          <a href="order.html" class="btn btn-gold">Browse Our Menu</a>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="order-summary-panel" id="order-summary">
+        <div class="summary-header">
+          <h2>Order Summary</h2>
+          <p>Review before placing your order</p>
+        </div>
+        <div class="summary-body">
+          <div class="summary-row"><span>Items</span><span id="summary-items">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">₹0</span></div>
+          <div class="summary-row"><span>GST (applicable)</span><span>Included</span></div>
+          <div class="summary-row total"><span>Total</span><span id="summary-total">₹0</span></div>
+        </div>
+        <p class="summary-note">Prices are all-inclusive. No hidden charges.</p>
+        <div class="summary-footer">
+          <a href="checkout.html" class="btn btn-gold" id="checkout-btn">
+            <i class="fas fa-arrow-right"></i> Proceed to Checkout
+          </a>
+          <a href="order.html" class="btn btn-outline-dark">
+            <i class="fas fa-utensils"></i> Continue Ordering
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-notification" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Updated!</span>
+</div>
+
+<script src="../SCRIPTS/script.js"></script>
+<script src="../SCRIPTS/cart-script.js"></script>
+<script>
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobile-close').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('rvb_cart')) || [];
+    const total = cart.reduce((s, i) => s + (parseFloat(i.quantity) || 0), 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+  }
+  updateCartCount();
+  window.addEventListener('cartUpdated', updateCartCount);
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>

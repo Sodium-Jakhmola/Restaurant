@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRINCIPE Restaurant — Royal Indian Fine Dining</title>
+  <meta name="description" content="Experience royal Indian fine dining at PRINCIPE Restaurant. Timeless recipes, legendary hospitality, unforgettable evenings. Pure vegetarian cuisine.">
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav class="nav hero-nav" id="main-nav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">
+        PRINCIPE
+        <span>Royal Vegetarian Dining</span>
+      </div>
+    </a>
+
+    <!-- Center Links -->
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="#menu" class="nav-link">
+          Menu <span class="chevron">▾</span>
+        </a>
+        <div class="nav-dropdown">
+          <a href="order.html#thali">Special Thali</a>
+          <a href="order.html#veg">Vegetarian Delights</a>
+          <a href="order.html#breads">Enjoyable</a>
+          <a href="order.html#desserts">Soulful Desserts</a>
+          <a href="order.html#drinks">Beverages</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+      <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+      <li class="nav-item"><a href="#private" class="nav-link">Private Dining</a></li>
+      <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Right Side -->
+    <div class="nav-right">
+      <a href="order.html" class="nav-icon-btn" title="Order Online"><i class="fas fa-utensils"></i></a>
+      <a href="cart.html" class="nav-icon-btn" title="Cart" id="nav-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cart-count">0</span>
+      </a>
+      <a href="order.html" class="btn btn-gold nav-reserve-btn">Order Now</a>
+      <button class="nav-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-emblem">❀</div>
+      <div class="logo-text">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+    </a>
+    <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="#menu" onclick="closeMobile()">Our Menu</a>
+    <a href="#about" onclick="closeMobile()">About Us</a>
+    <a href="#experience" onclick="closeMobile()">Experiences</a>
+    <a href="#private" onclick="closeMobile()">Private Dining</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="order.html">Order Online</a>
+    <a href="cart.html">Cart</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="admin.html">Admin</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <a href="order.html" class="btn btn-gold" style="width:100%;justify-content:center;">Order Now</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="hero-bg">
+    <!-- Replace with: style="background-image: url('../hero_food.png');" -->
+  </div>
+  <div class="hero-overlay-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2010 — Vasundhara, Ghaziabad</p>
+    <h1 class="hero-title">
+      Soulful Flavours<br><em>of India</em>
+    </h1>
+    <p class="hero-sub">Timeless recipes &nbsp;•&nbsp; Legendary hospitality &nbsp;•&nbsp; Unforgettable evenings</p>
+    <div class="hero-ctas">
+      <a href="order.html" class="btn btn-gold">Order Now</a>
+      <a href="order.html"  class="btn btn-outline-white">View Our Menu</a>
+      <a href="#experience" class="btn btn-outline-white">Signature Experiences</a>
+      <a href="#private"    class="btn btn-outline-white">Private Dining</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     MARQUEE
+═══════════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee-track">
+    <span>Ghar ki Thali</span><span class="sep">✦</span>
+    <span>Paneer Butter Masala</span><span class="sep">✦</span>
+    <span>Unlimited Dining</span><span class="sep">✦</span>
+    <span>100% Pure Vegetarian</span><span class="sep">✦</span>
+    <span>Open Every Day</span><span class="sep">✦</span>
+    <span>Enjoyable</span><span class="sep">✦</span>
+    <span>Soulful Desserts</span><span class="sep">✦</span>
+    <span>Healthy Food</span><span class="sep">✦</span>
+    <span>Family Celebrations</span><span class="sep">✦</span>
+    <span>Ghar ki Thali</span><span class="sep">✦</span>
+    <span>Paneer Butter Masala</span><span class="sep">✦</span>
+    <span>Unlimited Dining</span><span class="sep">✦</span>
+    <span>100% Pure Vegetarian</span><span class="sep">✦</span>
+    <span>Open Every Day</span><span class="sep">✦</span>
+    <span>Enjoyable</span><span class="sep">✦</span>
+    <span>Soulful Desserts</span><span class="sep">✦</span>
+    <span>Healthy Food</span><span class="sep">✦</span>
+    <span>Family Celebrations</span><span class="sep">✦</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     EXPLORE OUR FLAVOURS
+═══════════════════════════════════════════ -->
+<section class="explore-section" id="menu">
+  <div class="container">
+    <div class="explore-header">
+      <div>
+        <p class="eyebrow fade-up">Exclusively for You</p>
+        <h2 class="section-title fade-up fade-up-delay-1">Explore Our<br>Flavours</h2>
+        <div class="gold-rule fade-up fade-up-delay-2"></div>
+      </div>
+      <a href="order.html" class="btn btn-outline-dark fade-up fade-up-delay-2">View Full Menu →</a>
+    </div>
+
+    <div class="explore-scroll-track">
+
+      <article class="flavour-card fade-up">
+        <div class="flavour-card-img">
+          <div class="img-placeholder" style="height:280px;">
+            <i class="fas fa-crown"></i>
+            <span>Ghar ki Thali</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Signature</p>
+          <h3>Ghar ki Thali Experience</h3>
+          <p>A grand spread of dal, sabzi, paneer, breads, rice, raita and desserts — the ultimate Indian meal, unlimited.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-1">
+        <div class="flavour-card-img">
+          <div class="img-placeholder saffron-bg" style="height:280px;">
+            <i class="fas fa-fire"></i>
+            <span>Chef's Recipes</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Recommended</p>
+          <h3>Chef's Tasting Menu</h3>
+          <p>Our chef's handpicked selection — from velvety paneer curries to fragrant biryanis and seasonal specials.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-2">
+        <div class="flavour-card-img">
+          <div class="img-placeholder green-bg" style="height:280px;">
+            <i class="fas fa-seedling"></i>
+            <span>Vegetarian</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Pure Vegetarian</p>
+          <h3>Vegetarian Journeys</h3>
+          <p>A celebration of India's rich vegetarian traditions — no onion, no garlic options available on request.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-3">
+        <div class="flavour-card-img">
+          <div class="img-placeholder maroon-bg" style="height:280px;">
+            <i class="fas fa-birthday-cake"></i>
+            <span>Celebrations</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Events & Gatherings</p>
+          <h3>Festive Celebrations</h3>
+          <p>Birthdays, anniversaries, family gatherings — let us create magical memories with royal hospitality.</p>
+          <a href="#private" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up">
+        <div class="flavour-card-img">
+          <div class="img-placeholder teal-bg" style="height:280px;">
+            <i class="fas fa-egg"></i>
+            <span>South Indian</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Regional Cuisine</p>
+          <h3>South Indian Artistry</h3>
+          <p>Crispy masala dosas, fluffy idlis with sambar, and golden uttapam — the soul of Southern India.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-1">
+        <div class="flavour-card-img">
+          <div class="img-placeholder wine-bg" style="height:280px;">
+            <i class="fas fa-ice-cream"></i>
+            <span>Desserts</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Sweet Endings</p>
+          <h3>Soulful Desserts</h3>
+          <p>Rose-scented gulab jamun, silky rabdi, creamy kheer — tradition in every sweet, indulgent bite.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-2">
+        <div class="flavour-card-img">
+          <div class="img-placeholder" style="height:280px;">
+            <i class="fas fa-bread-slice"></i>
+            <span>Enjoyable</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">From the Tandoor</p>
+          <h3>Enjoyable</h3>
+          <p>Butter naan, garlic naan, lachha paratha — baked in our traditional tandoor, served piping hot.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="flavour-card fade-up fade-up-delay-3">
+        <div class="flavour-card-img">
+          <div class="img-placeholder saffron-bg" style="height:280px;">
+            <i class="fas fa-bowl-rice"></i>
+            <span>Biryani</span>
+          </div>
+        </div>
+        <div class="flavour-card-body">
+          <p class="eyebrow">Rice & Biryani</p>
+          <h3>Fragrant Biryanis</h3>
+          <p>Saffron-infused vegetarian biryani, jeera rice, and pulao — aromatic, warming and deeply satisfying.</p>
+          <a href="order.html" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SIGNATURE DINING
+═══════════════════════════════════════════ -->
+<section class="signature-section" id="signature">
+  <div class="container">
+    <div class="text-center fade-up">
+      <p class="eyebrow">A Culinary Journey</p>
+      <h2 class="section-title">A Journey of Exquisite<br><em style="font-style:italic;">Indian Flavours</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-sub">From the royal kitchens of Rajasthan to the spice markets of India — every dish tells a story.</p>
+    </div>
+
+    <div class="signature-grid">
+      <div class="sig-card fade-up">
+        <div class="sig-card-img">
+          <div class="img-placeholder" style="min-height:620px;">
+            <i class="fas fa-utensils" style="font-size:3rem;opacity:0.3;"></i>
+            <span>Signature Recipes</span>
+          </div>
+        </div>
+        <div class="sig-card-overlay">
+          <p class="eyebrow">Our Pride</p>
+          <h3>Signature Recipes</h3>
+          <p>Heirloom recipes passed through generations — prepared with devotion and the finest ingredients.</p>
+        </div>
+      </div>
+
+      <div class="sig-card fade-up fade-up-delay-1">
+        <div class="sig-card-img">
+          <div class="img-placeholder saffron-bg" style="min-height:290px;">
+            <i class="fas fa-star" style="opacity:0.3;"></i>
+            <span>Premier Cuisine</span>
+          </div>
+        </div>
+        <div class="sig-card-overlay">
+          <p class="eyebrow">Heritage</p>
+          <h3>Premier Indian Cuisines</h3>
+          <p>Regional classics from Punjab, Rajasthan, South India and beyond.</p>
+        </div>
+      </div>
+
+      <div class="sig-card fade-up fade-up-delay-2">
+        <div class="sig-card-img">
+          <div class="img-placeholder maroon-bg" style="min-height:290px;">
+            <i class="fas fa-award" style="opacity:0.3;"></i>
+            <span>Legendary Dishes</span>
+          </div>
+        </div>
+        <div class="sig-card-overlay">
+          <p class="eyebrow">Celebrated</p>
+          <h3>Legendary Dishes</h3>
+          <p>Dal Makhani, Paneer Butter Masala, Ghar ki Thali — icons of Indian vegetarian cuisine.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="signature-cta fade-up">
+      <a href="order.html" class="btn btn-dark" style="padding:16px 48px;">View Full Menu &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════ -->
+<section class="about-strip" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-main">
+          <div class="img-placeholder" style="height:500px;">
+            <i class="fas fa-store" style="font-size:3rem;opacity:0.25;"></i>
+            <span>Restaurant Interior</span>
+          </div>
+        </div>
+        <div class="about-img-badge">
+          <strong>15+</strong>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-text fade-up fade-up-delay-2">
+        <p class="eyebrow">Our Story</p>
+        <h2>Welcome to<br>PRINCIPE Restaurant</h2>
+        <div class="gold-rule"></div>
+        <p>Nestled in the heart of Vasundhara, Ghaziabad, PRINCIPE Restaurant has been a sanctuary of authentic Indian vegetarian cuisine since 2010. We bring together traditional recipes passed down through generations.</p>
+        <p>Our philosophy is simple: the finest ingredients, the purest vegetarian tradition, and hospitality that makes every guest feel like royalty. Whether it's a quiet family dinner or a grand celebration, we craft each moment with care.</p>
+        <p>No onion, no garlic options available. Open Every Day, 7 days a week — because great food has no schedule.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <a href="order.html" class="btn btn-gold">Order Online</a>
+          <a href="order.html"   class="btn btn-outline-dark">Order Now</a>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat"><strong>15+</strong><span>Years Serving</span></div>
+          <div class="about-stat"><strong>50+</strong><span>Signature Dishes</span></div>
+          <div class="about-stat"><strong>∞</strong><span>Thali Refills</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PRIVATE DINING & EVENTS
+═══════════════════════════════════════════ -->
+<section class="private-section" id="private">
+  <div class="container">
+    <div class="text-center fade-up">
+      <p class="eyebrow">Intimate & Grand</p>
+      <h2 class="section-title">Private Dining<br>& Events</h2>
+      <div class="gold-rule"></div>
+      <p class="section-sub">From intimate family dinners to grand celebrations — we create the perfect setting for every occasion.</p>
+    </div>
+
+    <div class="private-grid">
+
+      <div class="private-card fade-up">
+        <div class="private-card-img">
+          <div class="img-placeholder" style="height:260px;">
+            <i class="fas fa-birthday-cake" style="opacity:0.3;"></i>
+            <span>Birthday Celebrations</span>
+          </div>
+        </div>
+        <div class="private-card-body">
+          <p class="eyebrow">Celebrations</p>
+          <h3>Birthday & Anniversary Dining</h3>
+          <p>Make your special day truly memorable with a private table, curated menu and personalised hospitality.</p>
+          <a href="reservation.html" class="explore-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="private-card fade-up fade-up-delay-1">
+        <div class="private-card-img">
+          <div class="img-placeholder maroon-bg" style="height:260px;">
+            <i class="fas fa-users" style="opacity:0.3;"></i>
+            <span>Family Gatherings</span>
+          </div>
+        </div>
+        <div class="private-card-body">
+          <p class="eyebrow">Family Events</p>
+          <h3>Family Gatherings & Reunions</h3>
+          <p>Our warm, spacious dining area is perfect for large families — with unlimited thali for everyone.</p>
+          <a href="reservation.html" class="explore-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="private-card fade-up fade-up-delay-2">
+        <div class="private-card-img">
+          <div class="img-placeholder teal-bg" style="height:260px;">
+            <i class="fas fa-briefcase" style="opacity:0.3;"></i>
+            <span>Corporate Events</span>
+          </div>
+        </div>
+        <div class="private-card-body">
+          <p class="eyebrow">Corporate</p>
+          <h3>Corporate Lunches & Events</h3>
+          <p>Impress your clients and teams with authentic Indian hospitality — elegant, prompt and memorable.</p>
+          <a href="reservation.html" class="explore-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     EXPERIENCES
+═══════════════════════════════════════════ -->
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="text-center fade-up">
+      <p class="eyebrow">Beyond the Meal</p>
+      <h2 class="section-title">Signature<br><em>Experiences</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6);">Curated moments that transcend dining — immerse yourself in the soul of India.</p>
+    </div>
+
+    <div class="experience-grid">
+
+      <div class="exp-card fade-up">
+        <div class="exp-card-img">
+          <div class="img-placeholder" style="height:400px;">
+            <i class="fas fa-hat-chef" style="font-size:2.5rem;opacity:0.25;"></i>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <p class="eyebrow">Exclusive</p>
+          <h3>Chef's Table</h3>
+          <p>An intimate, behind-the-scenes dining experience — watch our chef craft each dish, narrate each story.</p>
+          <a href="reservation.html" class="book-exp-btn">Book Experience <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up fade-up-delay-1">
+        <div class="exp-card-img">
+          <div class="img-placeholder saffron-bg" style="height:400px;">
+            <i class="fas fa-mortar-pestle" style="font-size:2.5rem;opacity:0.25;"></i>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <p class="eyebrow">Masterclass</p>
+          <h3>Spice Journey</h3>
+          <p>Discover the ancient spice routes of India — a sensory journey through aromas, flavours and tradition.</p>
+          <a href="reservation.html" class="book-exp-btn">Book Experience <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up fade-up-delay-2">
+        <div class="exp-card-img">
+          <div class="img-placeholder green-bg" style="height:400px;">
+            <i class="fas fa-music" style="font-size:2.5rem;opacity:0.25;"></i>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <p class="eyebrow">Cultural</p>
+          <h3>Live Music Evenings</h3>
+          <p>Dine to the melodic sounds of Indian classical and folk music — every Friday and Saturday evening.</p>
+          <a href="reservation.html" class="book-exp-btn">Book Experience <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="text-center fade-up">
+      <p class="eyebrow">A Visual Feast</p>
+      <h2 class="section-title">Our Gallery</h2>
+      <div class="gold-rule"></div>
+      <p class="section-sub">Glimpses of our royal kitchen, elegant interiors and mouth-watering creations.</p>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gallery-item fade-up">
+        <div class="img-placeholder" style="height:100%;min-height:483px;"><i class="fas fa-image" style="opacity:0.2;font-size:2rem;"></i><span>Restaurant Ambiance</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-1">
+        <div class="img-placeholder saffron-bg" style="height:240px;"><i class="fas fa-utensils" style="opacity:0.2;"></i><span>Special Thali</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <div class="img-placeholder green-bg" style="height:240px;"><i class="fas fa-seedling" style="opacity:0.2;"></i><span>Fresh Ingredients</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-1" style="grid-column:3/5;">
+        <div class="img-placeholder maroon-bg" style="height:240px;"><i class="fas fa-star" style="opacity:0.2;"></i><span>Paneer Delights</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <div class="img-placeholder teal-bg" style="height:240px;"><i class="fas fa-fire" style="opacity:0.2;"></i><span>Tandoor</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-3">
+        <div class="img-placeholder wine-bg" style="height:240px;"><i class="fas fa-ice-cream" style="opacity:0.2;"></i><span>Desserts</span></div>
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     NEWSLETTER
+═══════════════════════════════════════════ -->
+<section class="newsletter-section">
+  <div class="container">
+    <p class="eyebrow">Stay Connected</p>
+    <h2>Subscribe for Special Offers & Updates</h2>
+    <p>Be the first to know about seasonal menus, festive specials and exclusive dining events.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section class="about-strip" id="contact" style="background:var(--cream);padding:80px 0;">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom:60px;">
+      <p class="eyebrow">Find Us</p>
+      <h2 class="section-title">Visit & Reserve</h2>
+      <div class="gold-rule" style="margin:1rem auto;"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div style="display:flex;flex-direction:column;gap:28px;">
+          <div>
+            <p class="eyebrow" style="margin-bottom:8px;">Address</p>
+            <p style="color:var(--text-body);font-size:0.95rem;line-height:1.7;">
+              Plot 19, UB 01–04, Real Square, Sector 3,<br>Vasundhara, Ghaziabad, Uttar Pradesh, 201012
+            </p>
+          </div>
+          <div>
+            <p class="eyebrow" style="margin-bottom:8px;">Phone</p>
+            <a href="tel:+917042305970" style="color:var(--charcoal);font-size:1.1rem;font-family:'Cormorant Garamond',serif;font-weight:600;">+91 7042305970, +91 7827135350</a>
+          </div>
+          <div>
+            <p class="eyebrow" style="margin-bottom:8px;">Hours</p>
+            <p style="color:var(--text-body);font-size:0.95rem;">Open Daily — Every Day<br><span style="color:var(--gold);">Closes at 1:00 AM</span></p>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <a href="tel:+917042305970" class="btn btn-gold"><i class="fas fa-phone"></i> Call Now</a>
+            <a href="https://www.google.com/maps/dir//Principe+Restaurant,+Office+Commercial,+Basement+Floor,+UB-01,+UB-02,+UB-03,+UB-04+Real+Square,+Plot+No.19,+Sector+3,+Vasundhara,+Ghaziabad,+Uttar+Pradesh+201012/@28.6659429,77.3814818,17z" target="_blank" class="btn btn-outline-dark"><i class="fas fa-directions"></i> Directions</a>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.4822!2d77.3792931!3d28.6659429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf18422937141%3A0x119b2551da27b61b!2sPrincipe+Restaurant!5e0!3m2!1sen!2sin!4v1711000000000!5m2!1sen!2sin"
+          width="100%"
+          height="380"
+          style="border:0;display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Principe Restaurant Location"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;">
+          <div class="logo-emblem">❀</div>
+          <div class="logo-text" style="color:#fff;">PRINCIPE <span>Royal Vegetarian Dining</span></div>
+        </div>
+        <p>Experience the soul of India through timeless vegetarian recipes, warm hospitality and unforgettable evenings at our royal dining table.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.google.com/maps/dir//Principe+Restaurant,+Office+Commercial,+Basement+Floor,+UB-01,+UB-02,+UB-03,+UB-04+Real+Square,+Plot+No.19,+Sector+3,+Vasundhara,+Ghaziabad,+Uttar+Pradesh+201012/@28.6659429,77.3814818,17z" target="_blank"><i class="fab fa-google"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#menu">Our Menu</a>
+        <a href="order.html">Order Online</a>
+        <a href="#private">Private Dining</a>
+        <a href="#experience">Experiences</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">Our Story</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Plot 19, UB 01–04, Real Square, Sector 3, Vasundhara, Ghaziabad 201012</span></div>
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+917042305970" style="color:inherit;">+91 7042305970, +91 7827135350</a></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span>Open Every Day · Closes 1 AM</span></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><span>info@principerestaurant.com</span></div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <p>Monday – Sunday</p>
+        <p style="color:var(--gold);font-size:0.95rem;">Open Every Day</p>
+        <p style="margin-top:8px;">Last Order: 12:30 AM</p>
+        <p>Closes at: 1:00 AM</p>
+        <a href="admin.html" style="margin-top:16px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Staff Login</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 PRINCIPE Restaurant. All rights reserved.</p>
+      <p class="footer-tagline">Made with <span style="color:var(--maroon-light);">♥</span> in India</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATION
+═══════════════════════════════════════════ -->
+<div class="toast-notification" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Done!</span>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script src="../SCRIPTS/script.js"></script>
+<script>
+  /* ── Navigation scroll effect ─────────────────── */
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.classList.remove('hero-nav');
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.add('hero-nav');
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  /* ── Mobile menu ──────────────────────────────── */
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobile-close').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Cart count badge ─────────────────────────── */
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('rvb_cart')) || [];
+    const total = cart.reduce((s, i) => s + (parseFloat(i.quantity) || 0), 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) {
+      badge.textContent = total;
+      badge.style.display = total > 0 ? 'flex' : 'none';
+    }
+  }
+  updateCartCount();
+  window.addEventListener('cartUpdated', updateCartCount);
+
+  /* ── Scroll fade-up ───────────────────────────── */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  /* ── Toast helper ─────────────────────────────── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+
+</body>
+</html>

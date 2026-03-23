@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — PRINCIPE Restaurant</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/success-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="success-wrap">
+  <div class="success-card" id="success-card">
+    <div class="success-logo">
+      <div class="nav-logo" style="justify-content:center;">
+        <div class="logo-emblem" style="width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);">❀</div>
+        <div class="logo-text">PRINCIPE <span style="color:var(--gold);font-size:0.55rem;display:block;letter-spacing:0.2em;text-transform:uppercase;">Royal Vegetarian Dining</span></div>
+      </div>
+    </div>
+
+    <div class="success-icon-wrap">
+      <i class="fas fa-check"></i>
+    </div>
+
+    <h1>Order Placed!</h1>
+    <p>Your order has been received by our kitchen.<br>Your meal will be prepared with royal care and served shortly.</p>
+
+    <div class="order-id-pill" id="order-id-display">—</div>
+    <p class="order-id-label">Your Order Reference</p>
+
+    <div class="success-actions">
+      <a href="index.html" class="btn btn-gold">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="order.html" class="btn btn-outline-dark">
+        <i class="fas fa-utensils"></i> Order More
+      </a>
+    </div>
+
+    <div class="success-quote">
+      <p>"Every meal is a journey — thank you for letting us be part of yours."</p>
+    </div>
+
+    <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+  </div>
+</div>
+
+<script src="../SCRIPTS/success-script.js"></script>
+<script>
+  /* Display order ID */
+  const orderId = localStorage.getItem('rvb_last_order_id') || '—';
+  document.getElementById('order-id-display').textContent = orderId;
+</script>
+</body>
+</html>

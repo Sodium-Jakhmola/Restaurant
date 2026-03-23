@@ -1,0 +1,229 @@
+/* CART CSS — Luxury Indian Fine Dining */
+
+.cart-page-wrap {
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+/* Page hero styles are now in the shared base styles.css */
+
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  padding: 60px 0;
+  align-items: start;
+}
+
+/* Cart Items Panel */
+.cart-items-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ivory-dark);
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ivory-dark);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(-12px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cart-item-img .img-placeholder {
+  width: 80px;
+  height: 80px;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-info h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.cart-item-info .item-cat {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.cart-item-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--ivory-dark);
+}
+
+.cart-qty-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ivory);
+  cursor: pointer;
+  border: none;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  transition: background var(--transition);
+}
+.cart-qty-btn:hover { background: var(--gold-pale); }
+
+.cart-qty-val {
+  width: 44px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-left: 1px solid var(--ivory-dark);
+  border-right: 1px solid var(--ivory-dark);
+}
+
+.cart-item-total {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 70px;
+  text-align: right;
+}
+
+.cart-item-remove {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  transition: color var(--transition);
+  border-radius: 50%;
+}
+.cart-item-remove:hover { color: var(--maroon); background: rgba(122,31,46,0.08); }
+
+/* Empty State */
+.cart-empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cart-empty i {
+  font-size: 3.5rem;
+  color: var(--ivory-dark);
+  margin-bottom: 16px;
+}
+
+.cart-empty h3 {
+  font-size: 1.8rem;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.cart-empty p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+/* Order Summary */
+.order-summary-panel {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.summary-header {
+  padding: 20px 24px;
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.summary-header h2 { font-size: 1.1rem; color: var(--white); }
+.summary-header p  { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+.summary-body { padding: 24px; }
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 0.88rem;
+  color: var(--text-body);
+  border-bottom: 1px solid var(--ivory);
+}
+
+.summary-row:last-of-type { border-bottom: none; }
+
+.summary-row.total {
+  font-weight: 700;
+  color: var(--charcoal);
+  font-size: 1rem;
+  padding-top: 16px;
+}
+
+.summary-row.total span:last-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+
+.summary-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  letter-spacing: 0.03em;
+}
+
+.summary-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--ivory-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-footer .btn { justify-content: center; width: 100%; }
+
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .order-summary-panel { position: static; }
+}
+
+@media (max-width: 640px) {
+  .cart-item-total { display: none; }
+}
